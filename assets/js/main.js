@@ -46,6 +46,9 @@
     if (!link) return;
 
     link.addEventListener('click', (e) => {
+      if (link.getAttribute('href') === '#') {
+        e.preventDefault();
+      }
       if (window.innerWidth <= 1080) {
         if (!item.classList.contains('open')) {
           e.preventDefault();
@@ -53,6 +56,8 @@
             if (other !== item) other.classList.remove('open');
           });
           item.classList.add('open');
+        } else if (link.getAttribute('href') === '#') {
+          item.classList.remove('open');
         }
       }
     });
