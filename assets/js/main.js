@@ -1,7 +1,32 @@
 (function () {
   const header = document.querySelector('.site-header');
   const toggleBtn = document.querySelector('.mobile-toggle');
+  const themeBtn = document.querySelector('.theme-toggle');
   const navItems = document.querySelectorAll('.nav-item.has-dropdown');
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      if (themeBtn) themeBtn.setAttribute('aria-pressed', 'true');
+    } else {
+      root.removeAttribute('data-theme');
+      if (themeBtn) themeBtn.setAttribute('aria-pressed', 'false');
+    }
+  }
+
+  const savedTheme = localStorage.getItem('concert-theme');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('concert-theme', next);
+    });
+  }
 
   if (header) {
     window.addEventListener('scroll', () => {
