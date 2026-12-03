@@ -60,22 +60,3 @@ If you use traditional web hosting (such as **cPanel**, **DirectAdmin**, **Plesk
 ├── treak-creations/
 └── .nojekyll                   # Bypass Jekyll processing on GitHub Pages
 ```
-
-## Local Preview
-
-Run any static HTTP server from the repository root:
-
-```powershell
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000` in your browser.
-
-## Deploying to GitHub Pages
-
-1. Push the `main` branch to GitHub:
-   ```powershell
-   git push -u origin main
-   ```
-2. In your GitHub repository, go to **Settings → Pages**.
-3. Set **Source** to **Deploy from a branch**, select **`main`** and **`/ (root)`**, then click **Save**.
