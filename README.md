@@ -2,13 +2,45 @@
 
 A modernized, responsive static website for **ConCERT Cambodia** (*Connecting Communities, Environment & Responsible Tourism*), a Cambodian NGO (Reg. No. `2032 សជណ`) based in Siem Reap, Cambodia.
 
-## Features
+- **No database or WordPress required** — it is 100% pure HTML, CSS, JavaScript, images, and PDFs.
+- **24 Complete Pages** + all annual financial account PDFs (2011–2025).
+- **Light & Dark Mode** switcher in the top header.
 
-- **24 Complete Pages**: Preserves all original content across Home, What We Do, How to Help, Local Businesses, Useful Information, Responsible Volunteering, About Us, and Treak Creations.
-- **Responsive Modern Design**: Clean editorial layout using `Fraunces` and `Plus Jakarta Sans` typography, mobile navigation drawer, and sticky glassmorphic header.
-- **Dark Mode Switcher**: Built-in light/dark theme toggle in the header with `localStorage` persistence (`concert-theme`) and automatic `prefers-color-scheme` detection.
-- **Financial Transparency**: Dedicated card grid on `about-us/our-accounts/` linking to published annual accounts PDFs (2011–2025).
-- **Zero Build Step**: Pure HTML, CSS, and vanilla JavaScript — ready for direct hosting on GitHub Pages (`.nojekyll` included).
+---
+
+## How to Replace Your Old Website (For Website Owners / Web Hosting)
+
+If you use traditional web hosting (such as **cPanel**, **DirectAdmin**, **Plesk**, or **FileZilla / FTP**), follow these simple steps to safely replace the old website with this new one:
+
+### Step 1: Download the New Website Files
+1. On GitHub, click the green **`<> Code`** button at the top of the repository.
+2. Click **Download ZIP** and save it to your computer.
+
+### Step 2: Sign In to Your Web Hosting
+1. Log in to your hosting account (for example, your **cPanel** or hosting dashboard).
+2. Open **File Manager**.
+3. Open your website's main folder — usually named **`public_html`** (sometimes `www` or `htdocs`).
+
+### Step 3: Back Up Your Old Website First (Very Important!)
+1. Inside `public_html`, click **Select All**.
+2. Click **Compress** (or **Zip**) to create a backup file, e.g. `backup-old-site.zip`.
+3. **Download** `backup-old-site.zip` to your computer so you have a safe copy.
+4. Once your backup is safely downloaded, delete the old website files inside `public_html` *(or move them into a temporary folder)*.
+
+### Step 4: Upload & Extract the New Website
+1. Click **Upload** inside `public_html` and upload the new `.zip` file you downloaded in Step 1.
+2. Right-click the uploaded `.zip` file and click **Extract**.
+3. **Check the folder location**: Make sure **`index.html`**, **`assets/`**, **`about-us/`**, **`what-we-do/`**, etc. sit **directly inside `public_html/`**.
+   - *Important:* If extracting created a subfolder like `public_html/concertcambodia.org-demo1-main/`, open that subfolder, **Select All**, and **Move** everything up into `public_html/`.
+4. Delete the `.zip` file from `public_html` when finished to keep the server tidy.
+
+### Step 5: Test Your Live Website
+1. Open your domain in a browser (e.g. `https://concertcambodia.org`) and press **`Ctrl + F5`** (hard refresh).
+2. Click through a few menu links, test the **Our accounts** PDF downloads, and try the **Dark / Light Mode** icon in the top-right header.
+
+> **Need to undo?** If anything goes wrong, delete the new files from `public_html`, upload your `backup-old-site.zip`, and click **Extract** — your old site will be right back.
+
+---
 
 ## Project Structure
 
